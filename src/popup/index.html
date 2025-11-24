@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Monitor - Development</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dev-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        width: 350px;
+        min-height: 400px;
+        position: relative;
+      }
+
+      .dev-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 15px;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      #root {
+        width: 100%;
+        min-height: 400px;
+      }
+
+      /* Loading state styles */
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 400px;
+        color: #667eea;
+        font-size: 16px;
+      }
+
+      .loading-spinner {
+        border: 3px solid rgba(102, 126, 234, 0.3);
+        border-radius: 50%;
+        border-top: 3px solid #667eea;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin-right: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Mock chrome API notification */
+      .dev-notice {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        color: #856404;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        max-width: 300px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dev-notice">
+      🔧 Development Mode: Chrome APIs are mocked for testing
+    </div>
+
+    <div class="dev-container">
+      <div class="dev-header">
+        Health Monitor Extension - Development Preview
+      </div>
+
+      <div id="root">
+        <!-- Loading state while React loads -->
+        <div class="loading-container">
+          <div class="loading-spinner"></div>
+          Loading Health Monitor...
+        </div>
+      </div>
+    </div>
+
+    <!-- Mock Chrome APIs for development -->
+    <script>
+      // Mock chrome APIs for development
+      if (!window.chrome) {
+        window.chrome = {
+          storage: {
+            local: {
+              get: (keys) => Promise.resolve({}),
+              set: (data) => Promise.resolve(),
+            },
+          },
+          runtime: {
+            sendMessage: (message) => {
+              console.log("Mock chrome.runtime.sendMessage:", message);
+              return Promise.resolve({ success: true });
+            },
+          },
+        };
+        console.log("🔧 Chrome APIs mocked for development");
+      }
+    </script>
+
+    <!-- React app will be injected here -->
+    <script type="module" src="./popup.tsx"></script>
+  </body>
+</html>

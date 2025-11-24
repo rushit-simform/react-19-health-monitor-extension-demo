@@ -1,0 +1,31 @@
+{
+  "name": "health-monitor-extension",
+  "version": "1.0.0",
+  "description": "Chrome Extension for hydration and break reminders with React 19 + Vite + TypeScript",
+  "type": "module",
+  "scripts": {
+    "dev": "echo '⚠️  Use npm run build instead. See DEVELOPMENT_WORKFLOW.md for details.' && echo '🔨 Building extension for development...' && npm run build:extension",
+    "build": "tsc && vite build",
+    "build:extension": "npm run build && cp public/manifest.json dist/ && cp public/popup.html dist/ && mkdir -p dist/icons && cp public/icons/*.png dist/icons/ 2>/dev/null || true && npx tsc src/background/background-standalone.ts --target es2022 --outDir dist --skipLibCheck --lib es2022,dom && mv dist/background-standalone.js dist/background.js && echo '✅ Extension ready in dist/ folder'",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.251",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.8"
+  }
+}
